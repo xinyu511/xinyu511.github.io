@@ -573,7 +573,7 @@ def page_html(slug, p):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{p['title']}</title>
+  <title>{p['title']} · Xinyu Li</title>
   <meta name="description" content="{desc}">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
@@ -642,6 +642,16 @@ def work_row(p):
     </article>"""
 
 
+def write_sitemap():
+    """sitemap.xml + robots.txt so search engines find every page."""
+    base = "https://xinyu511.github.io/"
+    urls = [base] + [f"{base}projects/{p['slug']}.html" for p in PROJECTS + EXTRA_PAGES if p.get("slug") and p.get("page")]
+    today = __import__("datetime").date.today().isoformat()
+    body = "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
+    (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n', encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
+
+
 def main():
     for p in PROJECTS + EXTRA_PAGES:
         if p.get("slug") and p.get("page"):
@@ -653,6 +663,7 @@ def main():
     assert n == 1, "work markers not found in index.html"
     s = re.sub(r"assets/(site\.css|stack\.js|charts\.js|chart-data\.js)\?v=\d+", lambda m: f"assets/{m.group(1)}?v={V}", s)
     index.write_text(s, encoding="utf-8")
+    write_sitemap()
     print(f"wrote {sum(1 for p in PROJECTS + EXTRA_PAGES if p.get('slug') and p.get('page'))} pages, {len(PROJECTS)} work rows")
 
 
