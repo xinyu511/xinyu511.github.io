@@ -613,6 +613,7 @@ def page_html(slug, p):
 </div>
 <script src="../assets/chart-data.js?v={V}"></script>
 <script src="../assets/charts.js?v={V}"></script>
+<script data-goatcounter="https://xinyu511.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
 """
